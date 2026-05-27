@@ -32,6 +32,8 @@ sealed interface InputCommandFailedReason {
     data class CreateOrderFailure(val failure: FailureData = FailureData()) : InputCommandFailedReason
 
     data class ModifyOrderFailure(val failure: FailureData = FailureData()) : InputCommandFailedReason
+
+    data class ChangeWidgetInactiveFailureWrapper(val failure: FailureData = FailureData()) : InputCommandFailedReason
 }
 
 data class FailureEnvelope(

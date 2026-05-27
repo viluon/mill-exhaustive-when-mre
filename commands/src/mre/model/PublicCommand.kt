@@ -8,6 +8,10 @@ sealed interface PublicCommand {
     data class CreateBeta(
         val id: Int,
     ) : PublicCommand
+
+    data class ChangeWidgetInactive(
+        val id: Int,
+    ) : PublicCommand
 }
 
 sealed interface ClientPayload {

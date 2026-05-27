@@ -33,6 +33,14 @@ sealed interface OutputEvent {
         data class HourlyActiveModified(
             val entity: EntityData = EntityData(),
         ) : Widget
+
+        data class WeekendActiveChangedToInactive(
+            val entity: EntityData = EntityData(),
+        ) : Widget
+
+        data class WithinDayActiveChangedToInactive(
+            val entity: EntityData = EntityData(),
+        ) : Widget
     }
 }
 
