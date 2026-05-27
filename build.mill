@@ -1,0 +1,25 @@
+package build
+import mill.*, kotlinlib.*
+
+trait BaseModule extends KotlinModule {
+  def kotlinVersion = "2.3.21"
+
+  override def kotlinUseEmbeddableCompiler: T[Boolean] = Task { true }
+
+  override def allKotlincOptions = Task {
+    super.allKotlincOptions() ++ Seq(
+      "-jvm-target=25",
+      "-Werror"
+    )
+  }
+}
+
+object reasons extends BaseModule
+
+object events extends BaseModule
+
+object commands extends BaseModule
+
+object consumer extends BaseModule {
+  def moduleDeps = Seq(reasons, events, commands)
+}
